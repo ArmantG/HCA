@@ -1,11 +1,10 @@
 <script lang="ts">
-	import { page } from '$app/state'
 	import { GOOGLE_MAPS_URL, SITE_ADDRESS, SITE_EMAIL, SITE_LOGO, SITE_PHONE } from '#lib/config.ts'
 	import { resolveSeo, SITE_NAME } from '#lib/seo.ts'
-	import '../app.css'
+	import { page } from '$app/state'
 	import type { Snippet } from 'svelte'
-
-	let { children }: { children: Snippet } = $props()
+	import '../app.css'
+ { children: Snippet } = $props()
 
 	const navItems = [
 		{ href: '/', label: 'Home' },
@@ -40,6 +39,10 @@
 	<meta name="twitter:title" content={seo.title} />
 	<meta name="twitter:description" content={seo.description} />
 	<meta name="twitter:image" content={seo.ogImage} />
+	<meta
+		name="business-profile-verification"
+		content="ZZPCk9VSUWtrkj8GQfoIEC-U8RyBQ65afpvEJZTqib4"
+	/>
 </svelte:head>
 
 <div class="min-h-screen bg-slate-50 text-slate-900">
