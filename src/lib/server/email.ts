@@ -1,5 +1,5 @@
 import nodemailer, { type Transporter } from 'nodemailer'
-import { env } from '$env/dynamic/private'
+import * as env from '$app/env/private'
 
 export type EmailAttachment = {
 	filename: string

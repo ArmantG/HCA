@@ -1,6 +1,6 @@
-import { dev } from '$app/environment'
-import registerEmail from '$lib/server/emailoctopus.js'
-import { error, json, type RequestHandler } from '@sveltejs/kit'
+import { dev } from '$app/env'
+import registerEmail from '#lib/server/emailoctopus.ts'
+import { error, isHttpError, type RequestHandler } from '@sveltejs/kit'
 import { z } from 'zod'
 
 const newsletterSchema = z.object({
@@ -18,7 +18,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		}
 
 		if (!parsedPayload.success) {
-			return json(
+			return Response.json(
 				{
 					message: 'Invalid newsletter payload',
 					fieldErrors: parsedPayload.error.flatten().fieldErrors
@@ -34,10 +34,11 @@ export const POST: RequestHandler = async ({ request }) => {
 			console.log('🚀 ~ POST ~ result:', result)
 		}
 
-		return json(result.data ?? { message: result.message }, {
+		return Response.json(result.data ?? { message: result.message }, {
 			status: result.status
 		})
 	} catch (err) {
+		if (isHttpError(err)) throw err
 		console.error('Newsletter API error:', err)
 		throw error(500, "API ERROR: couldn't add email to the newsletter")
 	}

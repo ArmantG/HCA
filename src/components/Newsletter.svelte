@@ -86,7 +86,10 @@
 		let responseData: { fieldErrors?: NewsletterFieldErrors; time_remaining?: number } | null = null
 
 		try {
-			responseData = await result.json()
+			responseData = (await result.json()) as {
+				fieldErrors?: NewsletterFieldErrors
+				time_remaining?: number
+			} | null
 		} catch {
 			responseData = null
 		}

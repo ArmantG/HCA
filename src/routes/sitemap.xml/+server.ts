@@ -1,4 +1,4 @@
-import { SITE_URL } from '$lib/seo'
+import { SITE_URL } from '#lib/seo.ts'
 import type { RequestHandler } from './$types'
 
 const staticRoutes = [

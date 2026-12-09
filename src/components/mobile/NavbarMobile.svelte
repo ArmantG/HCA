@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation'
-	import { mobileMenu } from '$lib/mobile-menu.svelte'
+	import { mobileMenu } from '#lib/mobile-menu.svelte.ts'
 	import { ChevronRight } from '$assets/icons'
 	import { navItems } from '../../constants'
 	import DropdownMobile from './DropdownMobile.svelte'
@@ -51,8 +51,10 @@
 						onclick={() => {
 							mobileMenu.open = false
 							goto(item.path)
-						}}>{item.title}</a
+						}}
 					>
+						{item.title}
+					</a>
 				</li>
 			{/if}
 		{/each}

@@ -8,8 +8,8 @@
 		SITE_ADDRESS,
 		SITE_EMAIL,
 		SITE_PHONE
-	} from '$lib/config'
-	import { consentText } from '$lib/content/legal'
+	} from '#lib/config.ts'
+	import { consentText } from '#lib/content/legal.ts'
 
 	type ContactForm = {
 		success?: boolean
@@ -43,14 +43,15 @@
 				<ul class="mt-4 space-y-4 text-sm text-slate-700 sm:text-base">
 					<li>
 						<strong class="block text-slate-900">Phone</strong>
-						<a class="text-navy underline" href={`tel:${SITE_PHONE.replaceAll(' ', '')}`}
-							>{SITE_PHONE}</a
-						>
+						<a class="text-navy underline" href={`tel:${SITE_PHONE.replaceAll(' ', '')}`}>
+							{SITE_PHONE}
+						</a>
 					</li>
 					<li>
 						<strong class="block text-slate-900">Email</strong>
-						<a class="break-words text-navy underline" href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a
-						>
+						<a class="break-words text-navy underline" href={`mailto:${SITE_EMAIL}`}>
+							{SITE_EMAIL}
+						</a>
 					</li>
 					<li>
 						<strong class="block text-slate-900">Address</strong>
@@ -97,9 +98,9 @@
 					The fastest way to start is the online application form. It collects the full application
 					pack and supporting documents.
 				</p>
-				<a class="mt-4 inline-flex font-semibold text-navy underline" href="/admissions/apply"
-					>Apply online</a
-				>
+				<a class="mt-4 inline-flex font-semibold text-navy underline" href="/admissions/apply">
+					Apply online
+				</a>
 			</div>
 		</div>
 
@@ -173,9 +174,9 @@
 						>
 							<option value="">Select a topic</option>
 							<option value="General" selected={field('topic') === 'General'}>General</option>
-							<option value="Admissions" selected={field('topic') === 'Admissions'}
-								>Admissions</option
-							>
+							<option value="Admissions" selected={field('topic') === 'Admissions'}>
+								Admissions
+							</option>
 							<option value="Fees" selected={field('topic') === 'Fees'}>Fees</option>
 							<option value="Other" selected={field('topic') === 'Other'}>Other</option>
 						</select>

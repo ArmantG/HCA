@@ -12,6 +12,7 @@
 		"strict": true,
 		"verbatimModuleSyntax": true
 	},
+	"include": ["src", "*"],
 	"exclude": ["node_modules", "build"],
-	"extends": "./.svelte-kit/tsconfig.json"
+	"extends": "$app/tsconfig"
 }

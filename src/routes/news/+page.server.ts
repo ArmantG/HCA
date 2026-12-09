@@ -1,10 +1,10 @@
 import { fail } from '@sveltejs/kit'
 import type { Actions } from './$types'
 import { z } from 'zod'
-import { env } from '$env/dynamic/private'
+import * as env from '$app/env/private'
 
 const schema = z.object({
-	email: z.string().email('Valid email is required'),
+	email: z.email('Valid email is required'),
 	consent: z.literal('on', 'Consent is required'),
 	website: z.string().max(0).optional()
 })
@@ -55,7 +55,7 @@ export const actions: Actions = {
 		if (!response.ok) {
 			let message = 'Unable to subscribe. Please try again later.'
 			try {
-				const data = await response.json()
+				const data = (await response.json()) as { message?: string } | null
 				if (data?.message) message = data.message
 			} catch {
 				// ignore

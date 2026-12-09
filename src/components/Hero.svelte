@@ -72,8 +72,10 @@
 				<a
 					class="bg-linear-to-r from-amber-500 to-accent z-30 rounded-full py-2 px-4 text-sm text-white transition-[transform,filter] duration-300 hover:scale-90 hover:brightness-90 md:py-3 md:px-5 md:text-xl"
 					href="/admissions/apply"
-					type="button">Apply Now</a
+					type="button"
 				>
+					Apply Now
+				</a>
 			</div>
 		</div>
 	</div>

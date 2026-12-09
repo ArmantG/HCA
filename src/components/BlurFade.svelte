@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from '$lib/utils'
+	import { cn } from '#lib/utils.ts'
 	import { inview } from 'svelte-inview'
 	import { AnimatePresence, Motion } from 'svelte-motion'
 	import type { Snippet } from 'svelte'

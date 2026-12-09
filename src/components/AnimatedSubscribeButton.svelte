@@ -1,11 +1,14 @@
 <script lang="ts">
-	import { CheckIcon, ChevronRightIcon } from 'lucide-svelte'
+	import { CheckIcon, ChevronRightIcon } from '@lucide/svelte'
 	import { Motion } from 'svelte-motion'
 
-	let { subscribeStatus = false, disabled = false } = $props<{
+	let {
+		subscribeStatus = false,
+		disabled = false
+	}: {
 		subscribeStatus?: boolean
 		disabled?: boolean
-	}>()
+	} = $props()
 
 	let isSubscribed = $state()
 

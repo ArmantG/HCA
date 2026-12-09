@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { GOOGLE_MAPS_URL, SITE_ADDRESS, SITE_PHONE } from '$lib/config'
+	import { GOOGLE_MAPS_URL, SITE_ADDRESS, SITE_PHONE } from '#lib/config.ts'
 
 	const quickFacts = [
 		{ label: 'Grades', value: '1 to 9' },

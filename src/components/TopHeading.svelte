@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { pcsAnnex2 } from '$assets/images'
-	let { title } = $props<{ title: string }>()
+	let { title }: { title: string } = $props()
 </script>
 
 <div class="border-b-accent relative flex h-72 items-center justify-center border-b-8 z-50">

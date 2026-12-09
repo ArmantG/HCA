@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Event } from '$lib/data/events'
+	import type { Event } from '#lib/data/events.ts'
 	import { format } from 'date-fns'
 	import { Calendar } from '../../features'
 

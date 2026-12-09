@@ -5,8 +5,8 @@ import {
 	requiredDocumentFields,
 	startTermOptions,
 	transportOptions
-} from '$lib/admissions'
-import type { EmailAttachment } from '$lib/server/email'
+} from '#lib/admissions.ts'
+import type { EmailAttachment } from '#lib/server/email.ts'
 import { z } from 'zod'
 
 export type ApplicationValues = Record<string, string>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Event } from '$lib/data/events'
+	import type { Event } from '#lib/data/events.ts'
 	import { format } from 'date-fns'
 	import type { ObserverEventDetails, Options } from 'svelte-inview'
 	import { inview } from 'svelte-inview'
@@ -16,7 +16,7 @@
 	} from '$assets/images'
 	import '../styles/animations.css'
 
-	let { events } = $props<{ events: Event[] }>()
+	let { events }: { events: Event[] } = $props()
 
 	const programs = [
 		{
@@ -199,8 +199,10 @@
 								<a
 									href={program.source}
 									class="rounded-full border border-neutral-400 px-3 py-1 text-sm text-white transition-colors duration-300 hover:bg-white hover:text-black sm:text-base"
-									type="button">Learn More</a
+									type="button"
 								>
+									Learn More
+								</a>
 							</div>
 						</div>
 					</div>
@@ -246,9 +248,9 @@
 									<h4 class="line-clamp-1 sm:text-xl" title={event.content.title}>
 										{event.content.title}
 									</h4>
-									<span class="text-sm text-neutral-400 lg:text-base"
-										>{format(new Date(event.content.date), 'MMMM d, yyyy')}</span
-									>
+									<span class="text-sm text-neutral-400 lg:text-base">
+										{format(new Date(event.content.date), 'MMMM d, yyyy')}
+									</span>
 								</div>
 								<p
 									class="my-4 line-clamp-3 text-sm text-neutral-200 transition-colors duration-300 lg:text-base"
@@ -261,8 +263,10 @@
 									class="rounded-full border border-neutral-400 px-3 py-1 text-sm text-white transition-colors duration-300 hover:bg-white hover:text-black sm:text-base"
 									type="button"
 									target="_blank"
-									rel="noreferrer">Learn More</a
+									rel="noreferrer"
 								>
+									Learn More
+								</a>
 							</div>
 						</div>
 					</div>

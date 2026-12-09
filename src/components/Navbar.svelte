@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state'
-	import { mobileMenu } from '$lib/mobile-menu.svelte'
+	import { mobileMenu } from '#lib/mobile-menu.svelte.ts'
 	import { onMount, untrack } from 'svelte'
 	import { ChevronRight, HamburgerMenu } from '$assets/icons'
 	import { pcsLogoNew, pcsLogoNewOutlineWhite } from '$assets/images'
@@ -134,8 +134,8 @@
 					<span class="text-xl uppercase tracking-wide">Christian</span>
 					<span class="text-xl uppercase tracking-wide">Academy</span>
 				</div>
-			</div></a
-		>
+			</div>
+		</a>
 		<ul class="nav-links z-20 hidden h-full flex-row md:flex">
 			{#each navItems as item, idx (idx)}
 				{#if item.data === 'about' || item.data === 'academics'}
@@ -178,8 +178,10 @@
 							class="flex h-full items-center px-4 text-lg transition-colors duration-300"
 							href={item.path}
 							data-nav={item.data}
-							data-nav-link="true">{item.title}</a
+							data-nav-link="true"
 						>
+							{item.title}
+						</a>
 					</li>
 				{/if}
 			{/each}

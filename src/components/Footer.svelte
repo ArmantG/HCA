@@ -39,9 +39,9 @@
 							target="_blank"
 							rel="noreferrer"
 						>
-							<span class="text-base md:text-lg"
-								>9 Philip Street, Harding, KwaZulu-Natal, South Africa.</span
-							>
+							<span class="text-base md:text-lg">
+								9 Philip Street, Harding, KwaZulu-Natal, South Africa.
+							</span>
 						</a>
 					</div>
 				</div>
@@ -90,8 +90,8 @@
 			<a class="transition-colors duration-300 hover:text-white" href="/privacy">Privacy</a>
 			<a class="transition-colors duration-300 hover:text-white" href="/contact">Contact</a>
 		</div> -->
-		<span class="mb-4 text-center"
-			>© {currentYear}. Harding Christian Academy. All Rights Reserved.</span
-		>
+		<span class="mb-4 text-center">
+			© {currentYear}. Harding Christian Academy. All Rights Reserved.
+		</span>
 	</div>
 </footer>

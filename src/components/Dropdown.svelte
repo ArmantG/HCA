@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation'
 	import { page } from '$app/state'
 	import { dropdownItems } from '../constants'
-	let { drop, scrolled } = $props<{ drop: string; scrolled: boolean }>()
+	let { drop, scrolled }: { drop: string; scrolled: boolean } = $props()
 	const isChat = $derived(page.url.pathname === '/contact')
 </script>
 

@@ -1,12 +1,11 @@
 <script lang="ts">
 	import { page } from '$app/state'
-	import { GOOGLE_MAPS_URL, SITE_ADDRESS, SITE_EMAIL, SITE_LOGO, SITE_PHONE } from '$lib/config'
-	import { resolveSeo, SITE_NAME } from '$lib/seo'
+	import { GOOGLE_MAPS_URL, SITE_ADDRESS, SITE_EMAIL, SITE_LOGO, SITE_PHONE } from '#lib/config.ts'
+	import { resolveSeo, SITE_NAME } from '#lib/seo.ts'
 	import '../app.css'
 	import type { Snippet } from 'svelte'
-	import type { LayoutData } from './$types'
 
-	let { data, children } = $props<{ data: LayoutData; children: Snippet }>()
+	let { children }: { children: Snippet } = $props()
 
 	const navItems = [
 		{ href: '/', label: 'Home' },
@@ -18,7 +17,7 @@
 		{ href: '/contact', label: 'Contact' }
 	]
 
-	const seo = $derived(resolveSeo(data?.seo, page.url.pathname))
+	const seo = $derived(resolveSeo(page.data?.seo, page.url.pathname))
 	const activePath = $derived(page.url.pathname)
 	const isActive = (href: string) =>
 		href === '/' ? activePath === '/' : activePath.startsWith(href)
@@ -55,9 +54,9 @@
 			>
 				<img class="h-14 w-14 object-contain sm:h-16 sm:w-16" src={SITE_LOGO} alt="" />
 				<span class="min-w-0 leading-tight">
-					<span class="block text-lg font-semibold text-navy sm:text-xl"
-						>Harding Christian Academy</span
-					>
+					<span class="block text-lg font-semibold text-navy sm:text-xl">
+						Harding Christian Academy
+					</span>
 					<span class="block text-sm text-slate-600">Thy Word is Our Lamp</span>
 				</span>
 			</a>
@@ -117,9 +116,9 @@
 					<h2 class="text-base font-semibold text-slate-900">Contact</h2>
 					<ul class="mt-3 space-y-2">
 						<li>
-							<a class="hover:text-navy" href={`tel:${SITE_PHONE.replaceAll(' ', '')}`}
-								>{SITE_PHONE}</a
-							>
+							<a class="hover:text-navy" href={`tel:${SITE_PHONE.replaceAll(' ', '')}`}>
+								{SITE_PHONE}
+							</a>
 						</li>
 						<li><a class="hover:text-navy" href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a></li>
 						<li><a class="hover:text-navy" href={GOOGLE_MAPS_URL}>{SITE_ADDRESS}</a></li>

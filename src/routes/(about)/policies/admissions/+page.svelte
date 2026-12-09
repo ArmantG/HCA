@@ -137,9 +137,9 @@
 		<ol class="mt-6 grid gap-4 text-sm leading-6 text-slate-700 md:grid-cols-5">
 			{#each process as item, index (item)}
 				<li class="border-t border-slate-200 pt-4">
-					<span class="text-xs font-semibold uppercase tracking-wide text-gold"
-						>Step {index + 1}</span
-					>
+					<span class="text-xs font-semibold uppercase tracking-wide text-gold">
+						Step {index + 1}
+					</span>
 					<p class="mt-2">{item}</p>
 				</li>
 			{/each}

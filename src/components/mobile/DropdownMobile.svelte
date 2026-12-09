@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { goto } from '$app/navigation'
-	import { mobileMenu } from '$lib/mobile-menu.svelte'
+	import { mobileMenu } from '#lib/mobile-menu.svelte.ts'
 	import { dropdownItems } from '../../constants'
 
-	let { drop } = $props<{ drop: string }>()
+	let { drop }: { drop: string } = $props()
 </script>
 
 <ul class="flex flex-col overflow-hidden text-white">
@@ -16,8 +16,10 @@
 				onclick={() => {
 					mobileMenu.open = false
 					goto(item.path)
-				}}>{item.title}</a
+				}}
 			>
+				{item.title}
+			</a>
 		</li>
 	{/each}
 </ul>

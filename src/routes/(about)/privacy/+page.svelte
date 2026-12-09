@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { SITE_EMAIL } from '$lib/config'
-	import { privacySummary } from '$lib/content/legal'
+	import { SITE_EMAIL } from '#lib/config.ts'
+	import { privacySummary } from '#lib/content/legal.ts'
 </script>
 
 <section class="bg-white">
@@ -25,8 +25,10 @@
 		<p class="mt-8 bg-slate-50 p-5 text-sm text-slate-700">
 			If you have questions about your data, email <a
 				class="font-semibold text-navy underline"
-				href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a
-			>.
+				href={`mailto:${SITE_EMAIL}`}
+			>
+				{SITE_EMAIL}
+			</a>.
 		</p>
 	</div>
 </section>

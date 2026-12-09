@@ -1,13 +1,13 @@
-import { env } from '$env/dynamic/private'
-import { isEmailConfigured, sendEmail } from '$lib/server/email'
-import { checkRateLimit } from '$lib/server/rate-limit'
+import * as env from '$app/env/private'
+import { isEmailConfigured, sendEmail } from '#lib/server/email.ts'
+import { checkRateLimit } from '#lib/server/rate-limit.ts'
 import type { Config } from '@sveltejs/adapter-vercel'
 import { fail } from '@sveltejs/kit'
 import { z } from 'zod'
 import type { Actions } from './$types'
 
 export const config: Config = {
-	runtime: 'nodejs20.x'
+	runtime: 'nodejs22.x'
 }
 
 const schema = z.object({

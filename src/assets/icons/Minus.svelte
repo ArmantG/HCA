@@ -1,5 +1,5 @@
 <script lang="ts">
-	let { style = '' } = $props<{ style?: string }>()
+	let { style = '' }: { style?: string } = $props()
 </script>
 
 <svg

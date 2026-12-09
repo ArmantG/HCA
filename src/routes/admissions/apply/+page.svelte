@@ -12,7 +12,7 @@
 		startTermOptions,
 		transportOptions,
 		uploadAccept
-	} from '$lib/admissions'
+	} from '#lib/admissions.ts'
 
 	type ApplicationForm = {
 		success?: boolean
@@ -193,9 +193,9 @@
 						value={field('learnerSurname')}
 						required
 					/>
-					{#if error('learnerSurname')}<span class="mt-1 block text-xs text-red-600"
-							>{error('learnerSurname')}</span
-						>{/if}
+					{#if error('learnerSurname')}<span class="mt-1 block text-xs text-red-600">
+							{error('learnerSurname')}
+						</span>{/if}
 				</label>
 				<label class="text-sm font-medium text-slate-700">
 					First name(s)
@@ -205,9 +205,9 @@
 						value={field('learnerFirstNames')}
 						required
 					/>
-					{#if error('learnerFirstNames')}<span class="mt-1 block text-xs text-red-600"
-							>{error('learnerFirstNames')}</span
-						>{/if}
+					{#if error('learnerFirstNames')}<span class="mt-1 block text-xs text-red-600">
+							{error('learnerFirstNames')}
+						</span>{/if}
 				</label>
 				<label class="text-sm font-medium text-slate-700">
 					Known as
@@ -226,9 +226,9 @@
 						value={field('learnerDob')}
 						required
 					/>
-					{#if error('learnerDob')}<span class="mt-1 block text-xs text-red-600"
-							>{error('learnerDob')}</span
-						>{/if}
+					{#if error('learnerDob')}<span class="mt-1 block text-xs text-red-600">
+							{error('learnerDob')}
+						</span>{/if}
 				</label>
 				<label class="text-sm font-medium text-slate-700">
 					Boy or girl
@@ -242,9 +242,9 @@
 							<option value={option} selected={field('learnerGender') === option}>{option}</option>
 						{/each}
 					</select>
-					{#if error('learnerGender')}<span class="mt-1 block text-xs text-red-600"
-							>{error('learnerGender')}</span
-						>{/if}
+					{#if error('learnerGender')}<span class="mt-1 block text-xs text-red-600">
+							{error('learnerGender')}
+						</span>{/if}
 				</label>
 				<label class="text-sm font-medium text-slate-700">
 					Grade applying for
@@ -258,8 +258,9 @@
 							<option value={option} selected={field('grade') === option}>{option}</option>
 						{/each}
 					</select>
-					{#if error('grade')}<span class="mt-1 block text-xs text-red-600">{error('grade')}</span
-						>{/if}
+					{#if error('grade')}<span class="mt-1 block text-xs text-red-600">
+							{error('grade')}
+						</span>{/if}
 				</label>
 				<label class="text-sm font-medium text-slate-700">
 					Intended start term
@@ -273,9 +274,9 @@
 							<option value={option} selected={field('startTerm') === option}>{option}</option>
 						{/each}
 					</select>
-					{#if error('startTerm')}<span class="mt-1 block text-xs text-red-600"
-							>{error('startTerm')}</span
-						>{/if}
+					{#if error('startTerm')}<span class="mt-1 block text-xs text-red-600">
+							{error('startTerm')}
+						</span>{/if}
 				</label>
 				<label class="text-sm font-medium text-slate-700">
 					Current school
@@ -286,9 +287,9 @@
 						placeholder="Use N/A if not applicable"
 						required
 					/>
-					{#if error('currentSchool')}<span class="mt-1 block text-xs text-red-600"
-							>{error('currentSchool')}</span
-						>{/if}
+					{#if error('currentSchool')}<span class="mt-1 block text-xs text-red-600">
+							{error('currentSchool')}
+						</span>{/if}
 				</label>
 			</div>
 		</fieldset>
@@ -342,9 +343,9 @@
 		</fieldset>
 
 		<fieldset class="border border-slate-200 bg-white p-6 sm:p-8">
-			<legend class="px-2 text-xl font-semibold text-slate-900"
-				>Guardian or reliable emergency contact</legend
-			>
+			<legend class="px-2 text-xl font-semibold text-slate-900">
+				Guardian or reliable emergency contact
+			</legend>
 			<p class="mt-3 text-sm text-slate-600">
 				This is the person the child lives with during the school term, or another reliable
 				emergency contact.
@@ -375,9 +376,9 @@
 		</fieldset>
 
 		<fieldset class="border border-slate-200 bg-white p-6 sm:p-8">
-			<legend class="px-2 text-xl font-semibold text-slate-900"
-				>How will your child arrive at school?</legend
-			>
+			<legend class="px-2 text-xl font-semibold text-slate-900">
+				How will your child arrive at school?
+			</legend>
 			<div class="mt-4 grid gap-4 sm:grid-cols-3">
 				{#each transportOptions as option (option)}
 					<label
@@ -443,9 +444,9 @@
 		</fieldset>
 
 		<fieldset class="border border-slate-200 bg-white p-6 sm:p-8">
-			<legend class="px-2 text-xl font-semibold text-slate-900"
-				>Emergency medical authorisation</legend
-			>
+			<legend class="px-2 text-xl font-semibold text-slate-900">
+				Emergency medical authorisation
+			</legend>
 			<p class="mt-3 text-sm leading-6 text-slate-700">
 				I authorise the principal, teachers, or assistants to seek medical attention or advice for
 				my child when the family doctor or parents cannot be contacted. In an emergency, the person
@@ -460,10 +461,10 @@
 					checked={checked('medicalAuthorisation')}
 					required
 				/>
-				<span
-					>I give the emergency medical authorisation above and confirm immunisation proof will be
-					supplied.</span
-				>
+				<span>
+					I give the emergency medical authorisation above and confirm immunisation proof will be
+					supplied.
+				</span>
 			</label>
 			{#if error('medicalAuthorisation')}<p class="mt-2 text-sm text-red-600">
 					{error('medicalAuthorisation')}
@@ -477,9 +478,9 @@
 						value={field('medicalParentName')}
 						required
 					/>
-					{#if error('medicalParentName')}<span class="mt-1 block text-xs text-red-600"
-							>{error('medicalParentName')}</span
-						>{/if}
+					{#if error('medicalParentName')}<span class="mt-1 block text-xs text-red-600">
+							{error('medicalParentName')}
+						</span>{/if}
 				</label>
 				<label class="text-sm font-medium text-slate-700">
 					Witness
@@ -498,9 +499,9 @@
 						value={field('medicalDate')}
 						required
 					/>
-					{#if error('medicalDate')}<span class="mt-1 block text-xs text-red-600"
-							>{error('medicalDate')}</span
-						>{/if}
+					{#if error('medicalDate')}<span class="mt-1 block text-xs text-red-600">
+							{error('medicalDate')}
+						</span>{/if}
 				</label>
 				<label class="text-sm font-medium text-slate-700">
 					Place
@@ -510,9 +511,9 @@
 						value={field('medicalPlace')}
 						required
 					/>
-					{#if error('medicalPlace')}<span class="mt-1 block text-xs text-red-600"
-							>{error('medicalPlace')}</span
-						>{/if}
+					{#if error('medicalPlace')}<span class="mt-1 block text-xs text-red-600">
+							{error('medicalPlace')}
+						</span>{/if}
 				</label>
 			</div>
 		</fieldset>
@@ -539,109 +540,109 @@
 					{error('indemnityAccepted')}
 				</p>{/if}
 			<div class="mt-5 grid gap-5 sm:grid-cols-2">
-				<label class="text-sm font-medium text-slate-700"
-					>Full names <input
+				<label class="text-sm font-medium text-slate-700">
+					Full names <input
 						class="mt-2 w-full rounded-md border border-slate-300 px-3 py-2 text-base"
 						name="indemnityFullNames"
 						value={field('indemnityFullNames')}
 						required
-					/>{#if error('indemnityFullNames')}<span class="mt-1 block text-xs text-red-600"
-							>{error('indemnityFullNames')}</span
-						>{/if}</label
-				>
-				<label class="text-sm font-medium text-slate-700"
-					>ID number <input
+					/>{#if error('indemnityFullNames')}<span class="mt-1 block text-xs text-red-600">
+							{error('indemnityFullNames')}
+						</span>{/if}
+				</label>
+				<label class="text-sm font-medium text-slate-700">
+					ID number <input
 						class="mt-2 w-full rounded-md border border-slate-300 px-3 py-2 text-base"
 						name="indemnityIdNumber"
 						value={field('indemnityIdNumber')}
 						required
-					/>{#if error('indemnityIdNumber')}<span class="mt-1 block text-xs text-red-600"
-							>{error('indemnityIdNumber')}</span
-						>{/if}</label
-				>
-				<label class="text-sm font-medium text-slate-700 sm:col-span-2"
-					>Address <textarea
+					/>{#if error('indemnityIdNumber')}<span class="mt-1 block text-xs text-red-600">
+							{error('indemnityIdNumber')}
+						</span>{/if}
+				</label>
+				<label class="text-sm font-medium text-slate-700 sm:col-span-2">
+					Address <textarea
 						class="mt-2 min-h-24 w-full rounded-md border border-slate-300 px-3 py-2 text-base"
 						name="indemnityAddress"
 						required>{field('indemnityAddress')}</textarea
-					>{#if error('indemnityAddress')}<span class="mt-1 block text-xs text-red-600"
-							>{error('indemnityAddress')}</span
-						>{/if}</label
-				>
-				<label class="text-sm font-medium text-slate-700"
-					>Parent/guardian of <input
+					>{#if error('indemnityAddress')}<span class="mt-1 block text-xs text-red-600">
+							{error('indemnityAddress')}
+						</span>{/if}
+				</label>
+				<label class="text-sm font-medium text-slate-700">
+					Parent/guardian of <input
 						class="mt-2 w-full rounded-md border border-slate-300 px-3 py-2 text-base"
 						name="indemnityLearnerName"
 						value={field('indemnityLearnerName')}
 						required
-					/>{#if error('indemnityLearnerName')}<span class="mt-1 block text-xs text-red-600"
-							>{error('indemnityLearnerName')}</span
-						>{/if}</label
-				>
-				<label class="text-sm font-medium text-slate-700"
-					>Signed at <input
+					/>{#if error('indemnityLearnerName')}<span class="mt-1 block text-xs text-red-600">
+							{error('indemnityLearnerName')}
+						</span>{/if}
+				</label>
+				<label class="text-sm font-medium text-slate-700">
+					Signed at <input
 						class="mt-2 w-full rounded-md border border-slate-300 px-3 py-2 text-base"
 						name="indemnityPlace"
 						value={field('indemnityPlace')}
 						required
-					/>{#if error('indemnityPlace')}<span class="mt-1 block text-xs text-red-600"
-							>{error('indemnityPlace')}</span
-						>{/if}</label
-				>
-				<label class="text-sm font-medium text-slate-700"
-					>Date <input
+					/>{#if error('indemnityPlace')}<span class="mt-1 block text-xs text-red-600">
+							{error('indemnityPlace')}
+						</span>{/if}
+				</label>
+				<label class="text-sm font-medium text-slate-700">
+					Date <input
 						class="mt-2 w-full rounded-md border border-slate-300 px-3 py-2 text-base"
 						name="indemnityDate"
 						type="date"
 						value={field('indemnityDate')}
 						required
-					/>{#if error('indemnityDate')}<span class="mt-1 block text-xs text-red-600"
-							>{error('indemnityDate')}</span
-						>{/if}</label
-				>
-				<label class="text-sm font-medium text-slate-700"
-					>Parent / guardian typed signature <input
+					/>{#if error('indemnityDate')}<span class="mt-1 block text-xs text-red-600">
+							{error('indemnityDate')}
+						</span>{/if}
+				</label>
+				<label class="text-sm font-medium text-slate-700">
+					Parent / guardian typed signature <input
 						class="mt-2 w-full rounded-md border border-slate-300 px-3 py-2 text-base"
 						name="indemnityParentGuardian"
 						value={field('indemnityParentGuardian')}
 						required
-					/>{#if error('indemnityParentGuardian')}<span class="mt-1 block text-xs text-red-600"
-							>{error('indemnityParentGuardian')}</span
-						>{/if}</label
-				>
-				<label class="text-sm font-medium text-slate-700"
-					>Witness <input
+					/>{#if error('indemnityParentGuardian')}<span class="mt-1 block text-xs text-red-600">
+							{error('indemnityParentGuardian')}
+						</span>{/if}
+				</label>
+				<label class="text-sm font-medium text-slate-700">
+					Witness <input
 						class="mt-2 w-full rounded-md border border-slate-300 px-3 py-2 text-base"
 						name="indemnityWitness"
 						value={field('indemnityWitness')}
-					/></label
-				>
+					/>
+				</label>
 			</div>
 		</fieldset>
 
 		<fieldset class="border border-slate-200 bg-white p-6 sm:p-8">
 			<legend class="px-2 text-xl font-semibold text-slate-900">Payment agreement</legend>
 			<div class="mt-4 grid gap-5 sm:grid-cols-2">
-				<label class="text-sm font-medium text-slate-700"
-					>Payee full name <input
+				<label class="text-sm font-medium text-slate-700">
+					Payee full name <input
 						class="mt-2 w-full rounded-md border border-slate-300 px-3 py-2 text-base"
 						name="paymentPayeeName"
 						value={field('paymentPayeeName')}
 						required
-					/>{#if error('paymentPayeeName')}<span class="mt-1 block text-xs text-red-600"
-							>{error('paymentPayeeName')}</span
-						>{/if}</label
-				>
-				<label class="text-sm font-medium text-slate-700"
-					>Payee ID number <input
+					/>{#if error('paymentPayeeName')}<span class="mt-1 block text-xs text-red-600">
+							{error('paymentPayeeName')}
+						</span>{/if}
+				</label>
+				<label class="text-sm font-medium text-slate-700">
+					Payee ID number <input
 						class="mt-2 w-full rounded-md border border-slate-300 px-3 py-2 text-base"
 						name="paymentPayeeId"
 						value={field('paymentPayeeId')}
 						required
-					/>{#if error('paymentPayeeId')}<span class="mt-1 block text-xs text-red-600"
-							>{error('paymentPayeeId')}</span
-						>{/if}</label
-				>
+					/>{#if error('paymentPayeeId')}<span class="mt-1 block text-xs text-red-600">
+							{error('paymentPayeeId')}
+						</span>{/if}
+				</label>
 			</div>
 			<div class="mt-6 grid gap-4 sm:grid-cols-3">
 				{#each paymentOptions as option (option.value)}
@@ -689,10 +690,10 @@
 					checked={checked('paymentAccepted')}
 					required
 				/>
-				<span
-					>I understand the registration fee, payment deadlines, payment reference requirement, and
-					arrears process.</span
-				>
+				<span>
+					I understand the registration fee, payment deadlines, payment reference requirement, and
+					arrears process.
+				</span>
 			</label>
 			{#if error('paymentAccepted')}<p class="mt-2 text-sm text-red-600">
 					{error('paymentAccepted')}
@@ -722,9 +723,9 @@
 							required={document.name !== 'previousReports' &&
 								(document.name !== 'birthCertificateFile' || !birthCertificateUnavailable)}
 						/>
-						{#if error(document.name)}<span class="mt-1 block text-xs text-red-600"
-								>{error(document.name)}</span
-							>{/if}
+						{#if error(document.name)}<span class="mt-1 block text-xs text-red-600">
+								{error(document.name)}
+							</span>{/if}
 					</label>
 				{/each}
 				<label class="flex items-start gap-3 text-sm text-slate-700">
@@ -775,18 +776,18 @@
 							accept={uploadAccept}
 							multiple
 						/>
-						{#if error(document.name)}<span class="mt-1 block text-xs text-red-600"
-								>{error(document.name)}</span
-							>{/if}
+						{#if error(document.name)}<span class="mt-1 block text-xs text-red-600">
+								{error(document.name)}
+							</span>{/if}
 					</label>
 				{/each}
 			</div>
 		</fieldset>
 
 		<fieldset class="border border-slate-200 bg-white p-6 sm:p-8">
-			<legend class="px-2 text-xl font-semibold text-slate-900"
-				>Policy acknowledgements and POPIA consent</legend
-			>
+			<legend class="px-2 text-xl font-semibold text-slate-900">
+				Policy acknowledgements and POPIA consent
+			</legend>
 			<div class="mt-4 space-y-4">
 				{#each declarationItems as item (item.name)}
 					<label class="flex items-start gap-3 text-sm text-slate-700">
@@ -805,63 +806,63 @@
 				{/each}
 			</div>
 			<div class="mt-6 grid gap-5 sm:grid-cols-2">
-				<label class="text-sm font-medium text-slate-700"
-					>Church name (optional) <input
+				<label class="text-sm font-medium text-slate-700">
+					Church name (optional) <input
 						class="mt-2 w-full rounded-md border border-slate-300 px-3 py-2 text-base"
 						name="churchName"
 						value={field('churchName')}
-					/></label
-				>
-				<label class="text-sm font-medium text-slate-700"
-					>Pastor / leader name (optional) <input
+					/>
+				</label>
+				<label class="text-sm font-medium text-slate-700">
+					Pastor / leader name (optional) <input
 						class="mt-2 w-full rounded-md border border-slate-300 px-3 py-2 text-base"
 						name="pastorName"
 						value={field('pastorName')}
-					/></label
-				>
-				<label class="text-sm font-medium text-slate-700"
-					>Pastor telephone (optional) <input
+					/>
+				</label>
+				<label class="text-sm font-medium text-slate-700">
+					Pastor telephone (optional) <input
 						class="mt-2 w-full rounded-md border border-slate-300 px-3 py-2 text-base"
 						name="pastorTelephone"
 						type="tel"
 						value={field('pastorTelephone')}
-					/></label
-				>
-				<label class="text-sm font-medium text-slate-700"
-					>Pastor email (optional) <input
+					/>
+				</label>
+				<label class="text-sm font-medium text-slate-700">
+					Pastor email (optional) <input
 						class="mt-2 w-full rounded-md border border-slate-300 px-3 py-2 text-base"
 						name="pastorEmail"
 						type="email"
 						value={field('pastorEmail')}
-					/></label
-				>
-				<label class="text-sm font-medium text-slate-700 sm:col-span-2"
-					>Additional notes <textarea
+					/>
+				</label>
+				<label class="text-sm font-medium text-slate-700 sm:col-span-2">
+					Additional notes <textarea
 						class="mt-2 min-h-28 w-full rounded-md border border-slate-300 px-3 py-2 text-base"
 						name="additionalNotes">{field('additionalNotes')}</textarea
-					></label
-				>
-				<label class="text-sm font-medium text-slate-700"
-					>Typed parent/guardian signature <input
+					>
+				</label>
+				<label class="text-sm font-medium text-slate-700">
+					Typed parent/guardian signature <input
 						class="mt-2 w-full rounded-md border border-slate-300 px-3 py-2 text-base"
 						name="typedSignature"
 						value={field('typedSignature')}
 						required
-					/>{#if error('typedSignature')}<span class="mt-1 block text-xs text-red-600"
-							>{error('typedSignature')}</span
-						>{/if}</label
-				>
-				<label class="text-sm font-medium text-slate-700"
-					>Signature date <input
+					/>{#if error('typedSignature')}<span class="mt-1 block text-xs text-red-600">
+							{error('typedSignature')}
+						</span>{/if}
+				</label>
+				<label class="text-sm font-medium text-slate-700">
+					Signature date <input
 						class="mt-2 w-full rounded-md border border-slate-300 px-3 py-2 text-base"
 						name="signatureDate"
 						type="date"
 						value={field('signatureDate')}
 						required
-					/>{#if error('signatureDate')}<span class="mt-1 block text-xs text-red-600"
-							>{error('signatureDate')}</span
-						>{/if}</label
-				>
+					/>{#if error('signatureDate')}<span class="mt-1 block text-xs text-red-600">
+							{error('signatureDate')}
+						</span>{/if}
+				</label>
 			</div>
 		</fieldset>
 

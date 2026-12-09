@@ -12,10 +12,10 @@
 		startOfToday,
 		startOfWeek
 	} from 'date-fns'
-	import type { Event } from '$lib/data/events'
+	import type { Event } from '#lib/data/events.ts'
 	import { ChevronLeft, ChevronRight } from '$assets/icons'
 
-	let { events = [] } = $props<{ events?: Event[] }>()
+	let { events = [] }: { events?: Event[] } = $props()
 
 	let today = startOfToday()
 	let currentMonth = format(today, 'MMM-yyyy')

@@ -1,4 +1,4 @@
-import type { DropdownItem } from '$lib/types'
+import type { DropdownItem } from '#lib/types.ts'
 
 export const navItems = [
 	{
