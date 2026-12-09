@@ -4,7 +4,7 @@
 	import { page } from '$app/state'
 	import type { Snippet } from 'svelte'
 	import '../app.css'
-	let { children }: { children: Snippet } = $props()
+ { children: Snippet } = $props()
 
 	const navItems = [
 		{ href: '/', label: 'Home' },
@@ -23,6 +23,10 @@
 </script>
 
 <svelte:head>
+	<meta
+		name="business-profile-verification"
+		content="ZZPCk9VSUWtrkj8GQfoIEC-U8RyBQ65afpvEJZTqib4"
+	/>
 	<title>{seo.title}</title>
 	<meta name="description" content={seo.description} />
 	<link rel="canonical" href={seo.canonical} />
@@ -39,10 +43,6 @@
 	<meta name="twitter:title" content={seo.title} />
 	<meta name="twitter:description" content={seo.description} />
 	<meta name="twitter:image" content={seo.ogImage} />
-	<meta
-		name="business-profile-verification"
-		content="ZZPCk9VSUWtrkj8GQfoIEC-U8RyBQ65afpvEJZTqib4"
-	/>
 </svelte:head>
 
 <div class="min-h-screen bg-slate-50 text-slate-900">
