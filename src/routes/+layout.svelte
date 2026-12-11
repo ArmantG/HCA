@@ -4,7 +4,8 @@
 	import { page } from '$app/state'
 	import type { Snippet } from 'svelte'
 	import '../app.css'
- { children: Snippet } = $props()
+
+	let { children }: { children: Snippet } = $props()
 
 	const navItems = [
 		{ href: '/', label: 'Home' },
